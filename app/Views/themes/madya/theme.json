@@ -1,0 +1,87 @@
+{
+  "name": "Tema Madya CMS Sekolahku",
+  "product": "Tema Madya CMS Sekolahku",
+  "version": "1.0.0",
+  "engine": {
+    "name": "SekolahKu",
+    "min": "3.1.2"
+  },
+  "uiLanguage": "id",
+  "codeLanguage": "en",
+  "viewRoot": "app/Views/themes/madya",
+  "assetRoot": "public/themes/madya/assets",
+  "contractViews": [
+    "pages/home.php",
+    "pages/news.php",
+    "pages/single_post.php",
+    "pages/downloads.php",
+    "pages/contact.php",
+    "pages/page.php"
+  ],
+  "navigation": {
+    "sectionLinks": true,
+    "hybridSpa": true,
+    "nativeRoutes": [
+      "/news",
+      "/news/{slug}",
+      "/downloads",
+      "/contact",
+      "/{page-slug}"
+    ]
+  },
+  "staticPreview": {
+    "entry": "dist-html/index.html",
+    "command": "npm run build:html"
+  },
+  "icons": {
+    "library": "Tabler-style inline SVG with Font Awesome CMS fallback",
+    "runtime": "CMS Font Awesome class values render directly; theme Tabler paths cover theme UI"
+  },
+  "visual": {
+    "style": "Contemporary Institutional Editorial",
+    "campusScene3d": true,
+    "illustrations": true,
+    "illustrationAssets": [
+      "illustrations/community.svg",
+      "illustrations/documents.svg",
+      "illustrations/learning.svg",
+      "illustrations/portrait-placeholder.svg",
+      "illustrations/school-placeholder.svg"
+    ],
+    "colorSystem": {
+      "brand": "#072A63",
+      "brandDeep": "#041C46",
+      "accent": "#D89A2B"
+    },
+    "iconFallbacks": {
+      "policy": "Use Font Awesome icon surfaces when CMS media is absent; the homepage hero may use the bundled hero-image.jpg fallback, while all other media fallbacks remain icon-only.",
+      "map": {
+        "hero": "school",
+        "news": "newspaper",
+        "documents": "folder-open",
+        "contact": "phone",
+        "principal": "user-tie",
+        "teacher": "chalkboard-user",
+        "program": "graduation-cap",
+        "achievement": "trophy",
+        "gallery": "images",
+        "testimonial": "user",
+        "generic": "image"
+      }
+    }
+  },
+  "viewAdapter": {
+    "strategy": "public-view-override",
+    "path": "app/Views/pages",
+    "reason": "Sekolahku 3.1.2 resolves fixed public view names and has no third-party theme resolver; adapter delegates to Madya views without core source changes."
+  },
+  "mediaSource": "src/theme/app/Views/themes/madya/assets",
+  "mediaPolicy": {
+    "canonical": "src/theme/app/Views/themes/madya/assets",
+    "playground": "served via Vite middleware",
+    "release": "copied during packaging",
+    "duplicates": false
+  },
+  "title": "Madya",
+  "description": "Tema Madya v1.0.0 oleh Diki Siswanto (silirdev), penerus Barka untuk CMS Sekolahku v3. Navy-emas, editorial institusional. MIT."
+}
