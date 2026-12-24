@@ -1,0 +1,46 @@
+name: Unpack Zein School
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source into repo root
+        run: |
+          set -e
+          unzip -q zein-school-sabilulmuttaqin.zip
+          rsync -a zein-school/ ./
+          rm -rf zein-school zein-school-sabilulmuttaqin.zip
+          mkdir -p paket-update
+          mv zein-school-update-1.2.0-web-utuh-per-jenjang.zip paket-update/
+          printf '.env\nwritable/cache/*\nwritable/logs/*\nwritable/session/*\n!writable/cache/index.html\n!writable/logs/index.html\n!writable/session/index.html\n' > .gitignore
+          cat > README.md <<'EOF'
+          # Zein School
+
+          Aplikasi website madrasah/sekolah **Zein School**, dikembangkan oleh **Zein Group**.
+          Pondasi: CMS Sekolahku v3.2.0 (lisensi MIT, lihat file LICENSE).
+
+          Versi saat ini: **1.2.0 — Web utuh per jenjang** (MDT, MTs, MA masing-masing
+          punya web utuh di /mdt, /mts, /ma, homepage yayasan tetap gabungan).
+
+          ## Isi repo
+          - Kode web lengkap siap pasang (termasuk `vendor/`, tanpa perlu composer).
+          - `paket-update/` — paket update zip untuk instalasi yang sudah berjalan.
+          - `panduan-update-1.2.0-web-utuh-per-jenjang.md` — panduan update 1.2.0.
+          - `README-ZEIN-SCHOOL.md` — catatan fitur Zein School.
+
+          ## Kebutuhan
+          PHP 8.5+, MySQL 8.0+ / MariaDB 10.11+.
+
+          ## Update di server
+          Di folder web di server: `git pull` untuk menarik versi terbaru dari repo ini.
+          File `.env` dan isi `writable/` tidak ikut repo, jadi pengaturan server aman.
+          EOF
+          rm -rf .github
+          git config user.name "Zein Group"
+          git config user.email "sabil830@users.noreply.github.com"
+          git add -A
+          git commit -m "Zein School 1.2.0 — kode web utuh di root repo"
+          git push
